@@ -21,7 +21,7 @@
         <div class="collapse navbar-collapse" id="menu">
             {{-- MENÚ DE L'ERP: afegeix-hi un enllaç per cada mòdul que facis --}}
             {{-- Route::has evita que peti si la ruta encara no existeix --}}
-
+            @auth
             <ul class="navbar-nav me-auto">
                 @if (Route::has('empleats.index'))
                     <li class="nav-item"><a class="nav-link" href="{{ route('empleats.index') }}">Empleats</a></li>
@@ -29,7 +29,11 @@
                 @if (Route::has('productes.index'))
                     <li class="nav-item"><a class="nav-link" href="{{ route('productes.index') }}">Productes</a></li>
                 @endif
+                @if (Route::has('categories.index'))
+                    <li class="nav-item"><a class="nav-link" href="{{ route('categories.index') }}">Categories</a></li>
+                @endif
             </ul>
+            @endauth
 
             {{-- LOGIN / USUARI (igual que el layout de laravel/ui) --}}
             <ul class="navbar-nav ms-auto">

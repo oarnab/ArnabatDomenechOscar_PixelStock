@@ -1,4 +1,4 @@
-{{-- PLANTILLA DE FORMULARI: crear o editar --}}
+    {{-- PLANTILLA DE FORMULARI: crear o editar --}}
 {{-- Per editar: canvia l'action i posa el valor actual a old('camp', $element->camp) --}}
 @extends('layouts.app')
 
