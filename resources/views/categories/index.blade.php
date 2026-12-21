@@ -13,7 +13,7 @@
         <tbody>
         @forelse ($categories as $categoria)
             <tr>
-                <td>{{ $categoria->nom }}</td>
+                <td><a href={{ route('productes.categoria', $categoria->nom) }}>{{ $categoria->nom }}</a></td>
                 <td>{{ $categoria->productes_count }}</td>
             </tr>
         @empty

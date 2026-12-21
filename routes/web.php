@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EmpleatController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('home');
 });
 
 Route::get('/hola', function () {
@@ -25,6 +25,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/productes', [ProducteController::class, 'index'])->name('productes.index');
     Route::get('/productes/plataforma/{plataforma}', [ProducteController::class, 'perPlataforma'])
         ->name('productes.plataforma');
+
+    Route::get('/productes/categoria/{categoria:nom}', [ProducteController::class, 'perCategoria'])
+        ->name('productes.categoria');
 
     Route::get('/categories', [CategoriaController::class, 'index'])->name('categories.index');
 });
